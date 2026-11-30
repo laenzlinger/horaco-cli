@@ -270,6 +270,7 @@ class Switch:
         self.s = requests.Session()
         self.s.headers["Cookie"] = f"admin={self.token}"
         self._base = f"http://{host}"
+        self.s.headers["Referer"] = self._base + "/"
         self._logged_in = False
 
     # -- auth --------------------------------------------------------------- #
@@ -1037,7 +1038,7 @@ class Switch:
 # --------------------------------------------------------------------------- #
 _IFTYPES = {  # canonical name -> (min abbrev, physical-port offset, count)
     "twogigabitethernet": ("tw", 0, 4),  # phys = offset + index  (Two1 -> 1)
-    "tengigabitethernet": ("te", 4, 2),  # Ten1 -> phys 5
+    "tengigabitethernet": ("te", 4, 5),  # Ten1 -> phys 5, Ten5 -> phys 9
 }
 
 
@@ -1053,7 +1054,7 @@ def port_short(p):
 def iface_names():
     """All valid full interface names, for completion / '?'."""
     return [f"TwoGigabitEthernet{i}" for i in (1, 2, 3, 4)] + [
-        f"TenGigabitEthernet{i}" for i in (1, 2)
+        f"TenGigabitEthernet{i}" for i in (1, 2, 3, 4, 5)
     ]
 
 
