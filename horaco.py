@@ -98,6 +98,12 @@ def find_inventory():
 def data_dir():
     """Directory that holds the inventory (where descriptions.yml also lives)."""
     inv = find_inventory()
+    # If inventory is /dev/stdin, check cwd and cwd/switch for descriptions.yml.
+    if inv and inv.startswith("/dev/"):
+        for d in [os.getcwd(), os.path.join(os.getcwd(), "switch")]:
+            if os.path.exists(os.path.join(d, "descriptions.yml")):
+                return d
+        return os.getcwd()
     return os.path.dirname(os.path.abspath(inv)) if inv else os.getcwd()
 
 
